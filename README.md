@@ -43,7 +43,7 @@ The orchestrator phases:
 
 ```bash
 # In Claude Code:
-/plugin marketplace add ivanmilicevicmeda/ai-project-init
+/plugin marketplace add ivanmeda993/ai-project-init
 /plugin install ai-project-init@ai-project-init
 ```
 
@@ -52,13 +52,13 @@ Then in any project root: ask Claude "init this project for AI" / "namesti claud
 ### Via curl one-liner
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/ivanmilicevicmeda/ai-project-init/main/install.sh | bash
+curl -sSL https://raw.githubusercontent.com/ivanmeda993/ai-project-init/main/install.sh | bash
 ```
 
 ### Manual
 
 ```bash
-git clone https://github.com/ivanmilicevicmeda/ai-project-init.git
+git clone https://github.com/ivanmeda993/ai-project-init.git
 mkdir -p ~/.claude/skills
 cp -r ai-project-init/skills/ai-project-init ~/.claude/skills/
 ```
@@ -106,7 +106,7 @@ Subagents do the substantive work; a small set of scripts handles the mechanical
 ## Development
 
 ```bash
-git clone https://github.com/ivanmilicevicmeda/ai-project-init.git
+git clone https://github.com/ivanmeda993/ai-project-init.git
 cd ai-project-init
 python3 -m venv .venv && .venv/bin/pip install pytest
 .venv/bin/python -m pytest tests/
@@ -125,7 +125,7 @@ What's not yet validated end-to-end:
 - A live Claude run from analyzer → rules-author → verifier → promote on a real test project. The phases are documented but the orchestrator's job of running them is unproven.
 - The verifier's contamination blocklist starts with the v0.1 leaked tokens; expanding it as new contamination patterns are observed is a maintenance task.
 
-If something breaks on your project, [open an issue](https://github.com/ivanmilicevicmeda/ai-project-init/issues) with the `analysis.json` and `verification.json` outputs from the run. That's enough context to debug.
+If something breaks on your project, [open an issue](https://github.com/ivanmeda993/ai-project-init/issues) with the `analysis.json` and `verification.json` outputs from the run. That's enough context to debug.
 
 ## Versioning
 

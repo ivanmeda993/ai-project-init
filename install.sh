@@ -2,14 +2,14 @@
 # install.sh — install ai-project-init skill into ~/.claude/skills/
 #
 # Usage:
-#   curl -sSL https://raw.githubusercontent.com/ivanmilicevicmeda/ai-project-init/main/install.sh | bash
+#   curl -sSL https://raw.githubusercontent.com/ivanmeda993/ai-project-init/main/install.sh | bash
 #
 # Or, if you've already cloned the repo:
 #   bash install.sh
 
 set -euo pipefail
 
-REPO_URL="${REPO_URL:-https://github.com/ivanmilicevicmeda/ai-project-init.git}"
+REPO_URL="${REPO_URL:-https://github.com/ivanmeda993/ai-project-init.git}"
 BRANCH="${BRANCH:-main}"
 SKILL_NAME="ai-project-init"
 DEST="${HOME}/.claude/skills/${SKILL_NAME}"
@@ -86,6 +86,6 @@ cat <<EOF
 
   3. The skill will detect the stack, ask confirmation, then write the system.
 
-Documentation: https://github.com/ivanmilicevicmeda/ai-project-init
-Issues:        https://github.com/ivanmilicevicmeda/ai-project-init/issues
+Documentation: https://github.com/ivanmeda993/ai-project-init
+Issues:        https://github.com/ivanmeda993/ai-project-init/issues
 EOF
