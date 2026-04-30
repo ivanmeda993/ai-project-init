@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
+  "name": "ai-project-init",
+  "version": "0.2.0",
+  "description": "Initialize any project (new or existing) for Claude Code. Three subagents — project-analyzer, rules-author, realism-verifier — author AGENTS.md, MANIFEST.md, .claude/rules, .claude/commands, and .claude/agents from scratch using only what your project actually contains. Atomic install via staging; idempotent upgrades. Works on UI design systems, backend APIs, libraries, mobile apps, CLIs, ML pipelines, or anything in between — the skill ships no opinion about what kind of project it lands on.",
+  "author": {
+    "name": "Ivan Milicevic",
+    "email": "ivanmilicevicmeda@gmail.com",
+    "url": "https://github.com/ivanmilicevicmeda"
+  },
+  "homepage": "https://github.com/ivanmilicevicmeda/ai-project-init",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ivanmilicevicmeda/ai-project-init.git"
+  },
+  "license": "MIT",
+  "keywords": [
+    "claude",
+    "claude-code",
+    "agent-rules",
+    "agents-md",
+    "manifest",
+    "scaffold",
+    "init",
+    "subagents"
+  ]
+}

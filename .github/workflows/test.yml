@@ -1,0 +1,83 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: pytest (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install pytest
+        run: pip install pytest
+
+      - name: Run tests
+        run: pytest tests/ -v
+
+  validate-skill:
+    name: Validate SKILL.md frontmatter
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check SKILL.md frontmatter
+        run: |
+          set -e
+          file=skills/ai-project-init/SKILL.md
+          test -f "$file" || { echo "::error::missing $file"; exit 1; }
+          head -1 "$file" | grep -q '^---$' || { echo "::error::SKILL.md missing frontmatter opener"; exit 1; }
+          grep -q '^name: ai-project-init$' "$file" || { echo "::error::SKILL.md name field wrong"; exit 1; }
+          grep -q '^description:' "$file" || { echo "::error::SKILL.md missing description"; exit 1; }
+          echo "✓ SKILL.md frontmatter valid"
+
+  validate-plugin:
+    name: Validate plugin.json + marketplace.json
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: jq parse plugin.json
+        run: |
+          jq -e '.name == "ai-project-init"' .claude-plugin/plugin.json
+          jq -e '.version' .claude-plugin/plugin.json
+          jq -e '.license' .claude-plugin/plugin.json
+          echo "✓ plugin.json valid"
+
+      - name: jq parse marketplace.json
+        run: |
+          jq -e '.plugins | length > 0' .claude-plugin/marketplace.json
+          echo "✓ marketplace.json valid"
+
+  shellcheck:
+    name: Shellcheck install.sh + hooks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install shellcheck
+        run: sudo apt-get install -y shellcheck
+
+      - name: Lint install.sh
+        run: shellcheck install.sh
+
+      - name: Lint hook scripts
+        run: |
+          for f in skills/ai-project-init/assets/claude/hooks/*.sh \
+                   skills/ai-project-init/assets/claude/scripts/*.sh; do
+            test -f "$f" && shellcheck "$f"
+          done

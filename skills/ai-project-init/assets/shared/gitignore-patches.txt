@@ -1,0 +1,23 @@
+# Append these patterns to the project's existing .gitignore.
+# The skill should:
+#   1. Read the target .gitignore (create if missing).
+#   2. For each line below, add it only if not already present (idempotent).
+#   3. Group under a "# Claude Code" section header for clarity.
+
+# Claude Code
+.claude/plans/
+.claude/.cache/
+.claude/.staging/
+.claude/.staging-old/
+.claude/inventory/
+.claude/transcripts/
+
+# Local Claude settings (not committed; project-scoped settings.json IS committed)
+.claude/settings.local.json
+
+# Skill workspace artifacts
+*-workspace/iteration-*/
+
+# MCP env files (if you keep API keys local)
+.mcp.local.json
+.env.mcp

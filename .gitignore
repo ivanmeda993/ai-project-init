@@ -1,0 +1,31 @@
+# Build / cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.tox/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Editor
+.DS_Store
+.vscode/
+.idea/
+
+# Local Claude (don't commit local user settings into repo)
+.claude/settings.local.json
+.claude/.cache/
+.claude/.staging/
+.claude/plans/
+.claude/transcripts/
+
+# Skill workspace artifacts (eval runs etc.)
+*-workspace/iteration-*/
+
+# Test fixtures generated at runtime
+tests/.tmp/
+tests/fixtures/.tmp/
+
+# Packaged output (built by package script, not committed)
+*.skill

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "ai-project-init",
+  "owner": {
+    "name": "Ivan Milicevic",
+    "email": "ivanmilicevicmeda@gmail.com",
+    "url": "https://github.com/ivanmilicevicmeda"
+  },
+  "plugins": [
+    {
+      "name": "ai-project-init",
+      "source": "./",
+      "description": "Initialize any project for Claude — AGENTS.md, MANIFEST.md, .claude/ rules + commands + agents, .mcp.json, settings.json. Subagent-driven (project-analyzer + rules-author + realism-verifier) — every file is authored from your project's evidence."
+    }
+  ]
+}

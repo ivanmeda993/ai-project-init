@@ -1,0 +1,23 @@
+{
+  "skill_name": "bootstrap-ds-agents",
+  "evals": [
+    {
+      "id": "new-greenfield-nextjs",
+      "prompt": "Pravim novi Next.js 15 projekat (App Router) sa Tailwind v4 i shadcn/ui. Imam prazan starter — samo `npx create-next-app` output sa par stranica. Hoću da postavim moj agent system (AGENTS.md hierarchy, MANIFEST.md skeleton, .claude/ sa scaffold commands i rules + reuse-audit hook + scaffold-docs-module skill) tako da od trenutka kad uđem u repo Claude odmah razume šta treba — bez da pišem dugačak prompt. Single-app, ne monorepo. UI components idu u `src/components/ui/`. Postavi sve i seedaj prazan MANIFEST sa ispravnim sekcijama.",
+      "expected_output": "All files created in the target project: AGENTS.md (root), src/components/ui/MANIFEST.md (skeleton), .claude/ folder with settings.json, commands/, rules/, hooks/reuse-audit.sh, skills/scaffold-docs-module/SKILL.md. Variables substituted correctly (no leftover {{}}). Hook is executable. Settings.json valid JSON.",
+      "files": []
+    },
+    {
+      "id": "retrofit-existing-monorepo",
+      "prompt": "Imam Turborepo monorepo sa `packages/ui/` koji već ima oko 30 komponenti (Button, Input, Card, Tabs, Carousel, itd.). Importuju se kao `@acme/ui`. Hoću da retrofituješ moj sistem ovde — postavi AGENTS.md, .claude/ folder, ali ono što je važno: napravi MANIFEST.md i SEEDUJ ga sa svim postojećim exports. Ne smem ništa da pokvarim u source kodu, samo dodaj novi sloj. Stack: Next.js 15, Tailwind v4, shadcn-style komponente (radix primitives + cva).",
+      "expected_output": "Files created without modifying any existing source code. MANIFEST.md auto-seeded with entries for the existing components, organized by section (Inputs & controls, Typography & content, Data display, Navigation, Overlays, Layout, Feedback). Each entry has name, layer, import (using @acme/ui), purpose, semantic-tags. Variables fully substituted. Existing AGENTS.md not overwritten without confirmation.",
+      "files": []
+    },
+    {
+      "id": "non-shadcn-vite",
+      "prompt": "Vite + React projekat, koristim Mantine umesto shadcn. Single-app, components folder je `src/lib/ui/`. Treba mi tvoj sistem (MANIFEST + commands + rules) ali adaptiran — ne shadcn, ne Tailwind. Mantine ima svoju theme i token strukturu. Istraži Mantine best practices i namesti sistem da odgovara.",
+      "expected_output": "Skill detects Mantine + Vite + non-Tailwind stack, runs research via Tavily/Context7 about Mantine theming and folder conventions, and adapts the templates accordingly. tailwind-anti-patterns.md replaced or rewritten. design-system-tokens.md adapted to Mantine theme. Library-layers.md adapted to single-app paths (src/lib/ui/components, blocks, templates). MANIFEST skeleton uses @ alias appropriate for Vite. No leftover Tailwind/shadcn-specific instructions.",
+      "files": []
+    }
+  ]
+}

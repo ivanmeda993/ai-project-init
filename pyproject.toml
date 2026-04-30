@@ -1,0 +1,17 @@
+[project]
+name = "ai-project-init"
+version = "0.1.0"
+description = "Initialize a project for Claude — AGENTS.md, MANIFEST.md, .claude/ folder, .mcp.json, settings.json"
+authors = [{ name = "Ivan Milicevic", email = "ivanmilicevicmeda@gmail.com" }]
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+
+[project.urls]
+Homepage = "https://github.com/ivanmilicevicmeda/ai-project-init"
+Issues = "https://github.com/ivanmilicevicmeda/ai-project-init/issues"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --tb=short"
